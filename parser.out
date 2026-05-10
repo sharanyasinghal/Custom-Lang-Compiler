@@ -1,0 +1,1314 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> statements
+Rule 2     statements -> statements statement
+Rule 3     statements -> statement
+Rule 4     statement -> LET ID ASSIGN expression SEMICOLON
+Rule 5     statement -> ID ASSIGN expression SEMICOLON
+Rule 6     statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE
+Rule 7     statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE
+Rule 8     statement -> PRINT LPAREN expression RPAREN SEMICOLON
+Rule 9     expression -> expression PLUS expression
+Rule 10    expression -> expression MINUS expression
+Rule 11    expression -> expression MUL expression
+Rule 12    expression -> expression DIV expression
+Rule 13    expression -> expression LT expression
+Rule 14    expression -> expression GT expression
+Rule 15    expression -> expression LE expression
+Rule 16    expression -> expression GE expression
+Rule 17    expression -> expression EQ expression
+Rule 18    expression -> expression NE expression
+Rule 19    expression -> NUMBER
+Rule 20    expression -> ID
+Rule 21    expression -> LPAREN expression RPAREN
+
+Terminals, with rules where they appear
+
+ASSIGN               : 4 5
+DIV                  : 12
+EQ                   : 17
+GE                   : 16
+GT                   : 14
+ID                   : 4 5 20
+IF                   : 6
+LBRACE               : 6 7
+LE                   : 15
+LET                  : 4
+LPAREN               : 6 7 8 21
+LT                   : 13
+MINUS                : 10
+MUL                  : 11
+NE                   : 18
+NUMBER               : 19
+PLUS                 : 9
+PRINT                : 8
+RBRACE               : 6 7
+RPAREN               : 6 7 8 21
+SEMICOLON            : 4 5 8
+WHILE                : 7
+error                : 
+
+Nonterminals, with rules where they appear
+
+expression           : 4 5 6 7 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 21
+program              : 0
+statement            : 2 3
+statements           : 1 2 6 7
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . statements
+    (2) statements -> . statements statement
+    (3) statements -> . statement
+    (4) statement -> . LET ID ASSIGN expression SEMICOLON
+    (5) statement -> . ID ASSIGN expression SEMICOLON
+    (6) statement -> . IF LPAREN expression RPAREN LBRACE statements RBRACE
+    (7) statement -> . WHILE LPAREN expression RPAREN LBRACE statements RBRACE
+    (8) statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    LET             shift and go to state 4
+    ID              shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    PRINT           shift and go to state 8
+
+    program                        shift and go to state 1
+    statements                     shift and go to state 2
+    statement                      shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> statements .
+    (2) statements -> statements . statement
+    (4) statement -> . LET ID ASSIGN expression SEMICOLON
+    (5) statement -> . ID ASSIGN expression SEMICOLON
+    (6) statement -> . IF LPAREN expression RPAREN LBRACE statements RBRACE
+    (7) statement -> . WHILE LPAREN expression RPAREN LBRACE statements RBRACE
+    (8) statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    $end            reduce using rule 1 (program -> statements .)
+    LET             shift and go to state 4
+    ID              shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    PRINT           shift and go to state 8
+
+    statement                      shift and go to state 9
+
+state 3
+
+    (3) statements -> statement .
+
+    LET             reduce using rule 3 (statements -> statement .)
+    ID              reduce using rule 3 (statements -> statement .)
+    IF              reduce using rule 3 (statements -> statement .)
+    WHILE           reduce using rule 3 (statements -> statement .)
+    PRINT           reduce using rule 3 (statements -> statement .)
+    $end            reduce using rule 3 (statements -> statement .)
+    RBRACE          reduce using rule 3 (statements -> statement .)
+
+
+state 4
+
+    (4) statement -> LET . ID ASSIGN expression SEMICOLON
+
+    ID              shift and go to state 10
+
+
+state 5
+
+    (5) statement -> ID . ASSIGN expression SEMICOLON
+
+    ASSIGN          shift and go to state 11
+
+
+state 6
+
+    (6) statement -> IF . LPAREN expression RPAREN LBRACE statements RBRACE
+
+    LPAREN          shift and go to state 12
+
+
+state 7
+
+    (7) statement -> WHILE . LPAREN expression RPAREN LBRACE statements RBRACE
+
+    LPAREN          shift and go to state 13
+
+
+state 8
+
+    (8) statement -> PRINT . LPAREN expression RPAREN SEMICOLON
+
+    LPAREN          shift and go to state 14
+
+
+state 9
+
+    (2) statements -> statements statement .
+
+    LET             reduce using rule 2 (statements -> statements statement .)
+    ID              reduce using rule 2 (statements -> statements statement .)
+    IF              reduce using rule 2 (statements -> statements statement .)
+    WHILE           reduce using rule 2 (statements -> statements statement .)
+    PRINT           reduce using rule 2 (statements -> statements statement .)
+    $end            reduce using rule 2 (statements -> statements statement .)
+    RBRACE          reduce using rule 2 (statements -> statements statement .)
+
+
+state 10
+
+    (4) statement -> LET ID . ASSIGN expression SEMICOLON
+
+    ASSIGN          shift and go to state 15
+
+
+state 11
+
+    (5) statement -> ID ASSIGN . expression SEMICOLON
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 17
+
+state 12
+
+    (6) statement -> IF LPAREN . expression RPAREN LBRACE statements RBRACE
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 20
+
+state 13
+
+    (7) statement -> WHILE LPAREN . expression RPAREN LBRACE statements RBRACE
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 21
+
+state 14
+
+    (8) statement -> PRINT LPAREN . expression RPAREN SEMICOLON
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 22
+
+state 15
+
+    (4) statement -> LET ID ASSIGN . expression SEMICOLON
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 23
+
+state 16
+
+    (20) expression -> ID .
+
+    SEMICOLON       reduce using rule 20 (expression -> ID .)
+    PLUS            reduce using rule 20 (expression -> ID .)
+    MINUS           reduce using rule 20 (expression -> ID .)
+    MUL             reduce using rule 20 (expression -> ID .)
+    DIV             reduce using rule 20 (expression -> ID .)
+    LT              reduce using rule 20 (expression -> ID .)
+    GT              reduce using rule 20 (expression -> ID .)
+    LE              reduce using rule 20 (expression -> ID .)
+    GE              reduce using rule 20 (expression -> ID .)
+    EQ              reduce using rule 20 (expression -> ID .)
+    NE              reduce using rule 20 (expression -> ID .)
+    RPAREN          reduce using rule 20 (expression -> ID .)
+
+
+state 17
+
+    (5) statement -> ID ASSIGN expression . SEMICOLON
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       shift and go to state 24
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+    LT              shift and go to state 29
+    GT              shift and go to state 30
+    LE              shift and go to state 31
+    GE              shift and go to state 32
+    EQ              shift and go to state 33
+    NE              shift and go to state 34
+
+
+state 18
+
+    (19) expression -> NUMBER .
+
+    SEMICOLON       reduce using rule 19 (expression -> NUMBER .)
+    PLUS            reduce using rule 19 (expression -> NUMBER .)
+    MINUS           reduce using rule 19 (expression -> NUMBER .)
+    MUL             reduce using rule 19 (expression -> NUMBER .)
+    DIV             reduce using rule 19 (expression -> NUMBER .)
+    LT              reduce using rule 19 (expression -> NUMBER .)
+    GT              reduce using rule 19 (expression -> NUMBER .)
+    LE              reduce using rule 19 (expression -> NUMBER .)
+    GE              reduce using rule 19 (expression -> NUMBER .)
+    EQ              reduce using rule 19 (expression -> NUMBER .)
+    NE              reduce using rule 19 (expression -> NUMBER .)
+    RPAREN          reduce using rule 19 (expression -> NUMBER .)
+
+
+state 19
+
+    (21) expression -> LPAREN . expression RPAREN
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 35
+
+state 20
+
+    (6) statement -> IF LPAREN expression . RPAREN LBRACE statements RBRACE
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    RPAREN          shift and go to state 36
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+    LT              shift and go to state 29
+    GT              shift and go to state 30
+    LE              shift and go to state 31
+    GE              shift and go to state 32
+    EQ              shift and go to state 33
+    NE              shift and go to state 34
+
+
+state 21
+
+    (7) statement -> WHILE LPAREN expression . RPAREN LBRACE statements RBRACE
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    RPAREN          shift and go to state 37
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+    LT              shift and go to state 29
+    GT              shift and go to state 30
+    LE              shift and go to state 31
+    GE              shift and go to state 32
+    EQ              shift and go to state 33
+    NE              shift and go to state 34
+
+
+state 22
+
+    (8) statement -> PRINT LPAREN expression . RPAREN SEMICOLON
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    RPAREN          shift and go to state 38
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+    LT              shift and go to state 29
+    GT              shift and go to state 30
+    LE              shift and go to state 31
+    GE              shift and go to state 32
+    EQ              shift and go to state 33
+    NE              shift and go to state 34
+
+
+state 23
+
+    (4) statement -> LET ID ASSIGN expression . SEMICOLON
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       shift and go to state 39
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+    LT              shift and go to state 29
+    GT              shift and go to state 30
+    LE              shift and go to state 31
+    GE              shift and go to state 32
+    EQ              shift and go to state 33
+    NE              shift and go to state 34
+
+
+state 24
+
+    (5) statement -> ID ASSIGN expression SEMICOLON .
+
+    LET             reduce using rule 5 (statement -> ID ASSIGN expression SEMICOLON .)
+    ID              reduce using rule 5 (statement -> ID ASSIGN expression SEMICOLON .)
+    IF              reduce using rule 5 (statement -> ID ASSIGN expression SEMICOLON .)
+    WHILE           reduce using rule 5 (statement -> ID ASSIGN expression SEMICOLON .)
+    PRINT           reduce using rule 5 (statement -> ID ASSIGN expression SEMICOLON .)
+    $end            reduce using rule 5 (statement -> ID ASSIGN expression SEMICOLON .)
+    RBRACE          reduce using rule 5 (statement -> ID ASSIGN expression SEMICOLON .)
+
+
+state 25
+
+    (9) expression -> expression PLUS . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 40
+
+state 26
+
+    (10) expression -> expression MINUS . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 41
+
+state 27
+
+    (11) expression -> expression MUL . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 42
+
+state 28
+
+    (12) expression -> expression DIV . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 43
+
+state 29
+
+    (13) expression -> expression LT . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 44
+
+state 30
+
+    (14) expression -> expression GT . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 45
+
+state 31
+
+    (15) expression -> expression LE . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 46
+
+state 32
+
+    (16) expression -> expression GE . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 47
+
+state 33
+
+    (17) expression -> expression EQ . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 48
+
+state 34
+
+    (18) expression -> expression NE . expression
+    (9) expression -> . expression PLUS expression
+    (10) expression -> . expression MINUS expression
+    (11) expression -> . expression MUL expression
+    (12) expression -> . expression DIV expression
+    (13) expression -> . expression LT expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression LE expression
+    (16) expression -> . expression GE expression
+    (17) expression -> . expression EQ expression
+    (18) expression -> . expression NE expression
+    (19) expression -> . NUMBER
+    (20) expression -> . ID
+    (21) expression -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 18
+    ID              shift and go to state 16
+    LPAREN          shift and go to state 19
+
+    expression                     shift and go to state 49
+
+state 35
+
+    (21) expression -> LPAREN expression . RPAREN
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    RPAREN          shift and go to state 50
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+    LT              shift and go to state 29
+    GT              shift and go to state 30
+    LE              shift and go to state 31
+    GE              shift and go to state 32
+    EQ              shift and go to state 33
+    NE              shift and go to state 34
+
+
+state 36
+
+    (6) statement -> IF LPAREN expression RPAREN . LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 51
+
+
+state 37
+
+    (7) statement -> WHILE LPAREN expression RPAREN . LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 52
+
+
+state 38
+
+    (8) statement -> PRINT LPAREN expression RPAREN . SEMICOLON
+
+    SEMICOLON       shift and go to state 53
+
+
+state 39
+
+    (4) statement -> LET ID ASSIGN expression SEMICOLON .
+
+    LET             reduce using rule 4 (statement -> LET ID ASSIGN expression SEMICOLON .)
+    ID              reduce using rule 4 (statement -> LET ID ASSIGN expression SEMICOLON .)
+    IF              reduce using rule 4 (statement -> LET ID ASSIGN expression SEMICOLON .)
+    WHILE           reduce using rule 4 (statement -> LET ID ASSIGN expression SEMICOLON .)
+    PRINT           reduce using rule 4 (statement -> LET ID ASSIGN expression SEMICOLON .)
+    $end            reduce using rule 4 (statement -> LET ID ASSIGN expression SEMICOLON .)
+    RBRACE          reduce using rule 4 (statement -> LET ID ASSIGN expression SEMICOLON .)
+
+
+state 40
+
+    (9) expression -> expression PLUS expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 9 (expression -> expression PLUS expression .)
+    PLUS            reduce using rule 9 (expression -> expression PLUS expression .)
+    MINUS           reduce using rule 9 (expression -> expression PLUS expression .)
+    LT              reduce using rule 9 (expression -> expression PLUS expression .)
+    GT              reduce using rule 9 (expression -> expression PLUS expression .)
+    LE              reduce using rule 9 (expression -> expression PLUS expression .)
+    GE              reduce using rule 9 (expression -> expression PLUS expression .)
+    EQ              reduce using rule 9 (expression -> expression PLUS expression .)
+    NE              reduce using rule 9 (expression -> expression PLUS expression .)
+    RPAREN          reduce using rule 9 (expression -> expression PLUS expression .)
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MUL             [ reduce using rule 9 (expression -> expression PLUS expression .) ]
+  ! DIV             [ reduce using rule 9 (expression -> expression PLUS expression .) ]
+  ! PLUS            [ shift and go to state 25 ]
+  ! MINUS           [ shift and go to state 26 ]
+  ! LT              [ shift and go to state 29 ]
+  ! GT              [ shift and go to state 30 ]
+  ! LE              [ shift and go to state 31 ]
+  ! GE              [ shift and go to state 32 ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 41
+
+    (10) expression -> expression MINUS expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 10 (expression -> expression MINUS expression .)
+    PLUS            reduce using rule 10 (expression -> expression MINUS expression .)
+    MINUS           reduce using rule 10 (expression -> expression MINUS expression .)
+    LT              reduce using rule 10 (expression -> expression MINUS expression .)
+    GT              reduce using rule 10 (expression -> expression MINUS expression .)
+    LE              reduce using rule 10 (expression -> expression MINUS expression .)
+    GE              reduce using rule 10 (expression -> expression MINUS expression .)
+    EQ              reduce using rule 10 (expression -> expression MINUS expression .)
+    NE              reduce using rule 10 (expression -> expression MINUS expression .)
+    RPAREN          reduce using rule 10 (expression -> expression MINUS expression .)
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MUL             [ reduce using rule 10 (expression -> expression MINUS expression .) ]
+  ! DIV             [ reduce using rule 10 (expression -> expression MINUS expression .) ]
+  ! PLUS            [ shift and go to state 25 ]
+  ! MINUS           [ shift and go to state 26 ]
+  ! LT              [ shift and go to state 29 ]
+  ! GT              [ shift and go to state 30 ]
+  ! LE              [ shift and go to state 31 ]
+  ! GE              [ shift and go to state 32 ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 42
+
+    (11) expression -> expression MUL expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 11 (expression -> expression MUL expression .)
+    PLUS            reduce using rule 11 (expression -> expression MUL expression .)
+    MINUS           reduce using rule 11 (expression -> expression MUL expression .)
+    MUL             reduce using rule 11 (expression -> expression MUL expression .)
+    DIV             reduce using rule 11 (expression -> expression MUL expression .)
+    LT              reduce using rule 11 (expression -> expression MUL expression .)
+    GT              reduce using rule 11 (expression -> expression MUL expression .)
+    LE              reduce using rule 11 (expression -> expression MUL expression .)
+    GE              reduce using rule 11 (expression -> expression MUL expression .)
+    EQ              reduce using rule 11 (expression -> expression MUL expression .)
+    NE              reduce using rule 11 (expression -> expression MUL expression .)
+    RPAREN          reduce using rule 11 (expression -> expression MUL expression .)
+
+  ! PLUS            [ shift and go to state 25 ]
+  ! MINUS           [ shift and go to state 26 ]
+  ! MUL             [ shift and go to state 27 ]
+  ! DIV             [ shift and go to state 28 ]
+  ! LT              [ shift and go to state 29 ]
+  ! GT              [ shift and go to state 30 ]
+  ! LE              [ shift and go to state 31 ]
+  ! GE              [ shift and go to state 32 ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 43
+
+    (12) expression -> expression DIV expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 12 (expression -> expression DIV expression .)
+    PLUS            reduce using rule 12 (expression -> expression DIV expression .)
+    MINUS           reduce using rule 12 (expression -> expression DIV expression .)
+    MUL             reduce using rule 12 (expression -> expression DIV expression .)
+    DIV             reduce using rule 12 (expression -> expression DIV expression .)
+    LT              reduce using rule 12 (expression -> expression DIV expression .)
+    GT              reduce using rule 12 (expression -> expression DIV expression .)
+    LE              reduce using rule 12 (expression -> expression DIV expression .)
+    GE              reduce using rule 12 (expression -> expression DIV expression .)
+    EQ              reduce using rule 12 (expression -> expression DIV expression .)
+    NE              reduce using rule 12 (expression -> expression DIV expression .)
+    RPAREN          reduce using rule 12 (expression -> expression DIV expression .)
+
+  ! PLUS            [ shift and go to state 25 ]
+  ! MINUS           [ shift and go to state 26 ]
+  ! MUL             [ shift and go to state 27 ]
+  ! DIV             [ shift and go to state 28 ]
+  ! LT              [ shift and go to state 29 ]
+  ! GT              [ shift and go to state 30 ]
+  ! LE              [ shift and go to state 31 ]
+  ! GE              [ shift and go to state 32 ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 44
+
+    (13) expression -> expression LT expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 13 (expression -> expression LT expression .)
+    LT              reduce using rule 13 (expression -> expression LT expression .)
+    GT              reduce using rule 13 (expression -> expression LT expression .)
+    LE              reduce using rule 13 (expression -> expression LT expression .)
+    GE              reduce using rule 13 (expression -> expression LT expression .)
+    EQ              reduce using rule 13 (expression -> expression LT expression .)
+    NE              reduce using rule 13 (expression -> expression LT expression .)
+    RPAREN          reduce using rule 13 (expression -> expression LT expression .)
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! PLUS            [ reduce using rule 13 (expression -> expression LT expression .) ]
+  ! MINUS           [ reduce using rule 13 (expression -> expression LT expression .) ]
+  ! MUL             [ reduce using rule 13 (expression -> expression LT expression .) ]
+  ! DIV             [ reduce using rule 13 (expression -> expression LT expression .) ]
+  ! LT              [ shift and go to state 29 ]
+  ! GT              [ shift and go to state 30 ]
+  ! LE              [ shift and go to state 31 ]
+  ! GE              [ shift and go to state 32 ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 45
+
+    (14) expression -> expression GT expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 14 (expression -> expression GT expression .)
+    LT              reduce using rule 14 (expression -> expression GT expression .)
+    GT              reduce using rule 14 (expression -> expression GT expression .)
+    LE              reduce using rule 14 (expression -> expression GT expression .)
+    GE              reduce using rule 14 (expression -> expression GT expression .)
+    EQ              reduce using rule 14 (expression -> expression GT expression .)
+    NE              reduce using rule 14 (expression -> expression GT expression .)
+    RPAREN          reduce using rule 14 (expression -> expression GT expression .)
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! PLUS            [ reduce using rule 14 (expression -> expression GT expression .) ]
+  ! MINUS           [ reduce using rule 14 (expression -> expression GT expression .) ]
+  ! MUL             [ reduce using rule 14 (expression -> expression GT expression .) ]
+  ! DIV             [ reduce using rule 14 (expression -> expression GT expression .) ]
+  ! LT              [ shift and go to state 29 ]
+  ! GT              [ shift and go to state 30 ]
+  ! LE              [ shift and go to state 31 ]
+  ! GE              [ shift and go to state 32 ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 46
+
+    (15) expression -> expression LE expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 15 (expression -> expression LE expression .)
+    LT              reduce using rule 15 (expression -> expression LE expression .)
+    GT              reduce using rule 15 (expression -> expression LE expression .)
+    LE              reduce using rule 15 (expression -> expression LE expression .)
+    GE              reduce using rule 15 (expression -> expression LE expression .)
+    EQ              reduce using rule 15 (expression -> expression LE expression .)
+    NE              reduce using rule 15 (expression -> expression LE expression .)
+    RPAREN          reduce using rule 15 (expression -> expression LE expression .)
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! PLUS            [ reduce using rule 15 (expression -> expression LE expression .) ]
+  ! MINUS           [ reduce using rule 15 (expression -> expression LE expression .) ]
+  ! MUL             [ reduce using rule 15 (expression -> expression LE expression .) ]
+  ! DIV             [ reduce using rule 15 (expression -> expression LE expression .) ]
+  ! LT              [ shift and go to state 29 ]
+  ! GT              [ shift and go to state 30 ]
+  ! LE              [ shift and go to state 31 ]
+  ! GE              [ shift and go to state 32 ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 47
+
+    (16) expression -> expression GE expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 16 (expression -> expression GE expression .)
+    LT              reduce using rule 16 (expression -> expression GE expression .)
+    GT              reduce using rule 16 (expression -> expression GE expression .)
+    LE              reduce using rule 16 (expression -> expression GE expression .)
+    GE              reduce using rule 16 (expression -> expression GE expression .)
+    EQ              reduce using rule 16 (expression -> expression GE expression .)
+    NE              reduce using rule 16 (expression -> expression GE expression .)
+    RPAREN          reduce using rule 16 (expression -> expression GE expression .)
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! PLUS            [ reduce using rule 16 (expression -> expression GE expression .) ]
+  ! MINUS           [ reduce using rule 16 (expression -> expression GE expression .) ]
+  ! MUL             [ reduce using rule 16 (expression -> expression GE expression .) ]
+  ! DIV             [ reduce using rule 16 (expression -> expression GE expression .) ]
+  ! LT              [ shift and go to state 29 ]
+  ! GT              [ shift and go to state 30 ]
+  ! LE              [ shift and go to state 31 ]
+  ! GE              [ shift and go to state 32 ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 48
+
+    (17) expression -> expression EQ expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 17 (expression -> expression EQ expression .)
+    EQ              reduce using rule 17 (expression -> expression EQ expression .)
+    NE              reduce using rule 17 (expression -> expression EQ expression .)
+    RPAREN          reduce using rule 17 (expression -> expression EQ expression .)
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+    LT              shift and go to state 29
+    GT              shift and go to state 30
+    LE              shift and go to state 31
+    GE              shift and go to state 32
+
+  ! PLUS            [ reduce using rule 17 (expression -> expression EQ expression .) ]
+  ! MINUS           [ reduce using rule 17 (expression -> expression EQ expression .) ]
+  ! MUL             [ reduce using rule 17 (expression -> expression EQ expression .) ]
+  ! DIV             [ reduce using rule 17 (expression -> expression EQ expression .) ]
+  ! LT              [ reduce using rule 17 (expression -> expression EQ expression .) ]
+  ! GT              [ reduce using rule 17 (expression -> expression EQ expression .) ]
+  ! LE              [ reduce using rule 17 (expression -> expression EQ expression .) ]
+  ! GE              [ reduce using rule 17 (expression -> expression EQ expression .) ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 49
+
+    (18) expression -> expression NE expression .
+    (9) expression -> expression . PLUS expression
+    (10) expression -> expression . MINUS expression
+    (11) expression -> expression . MUL expression
+    (12) expression -> expression . DIV expression
+    (13) expression -> expression . LT expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . LE expression
+    (16) expression -> expression . GE expression
+    (17) expression -> expression . EQ expression
+    (18) expression -> expression . NE expression
+
+    SEMICOLON       reduce using rule 18 (expression -> expression NE expression .)
+    EQ              reduce using rule 18 (expression -> expression NE expression .)
+    NE              reduce using rule 18 (expression -> expression NE expression .)
+    RPAREN          reduce using rule 18 (expression -> expression NE expression .)
+    PLUS            shift and go to state 25
+    MINUS           shift and go to state 26
+    MUL             shift and go to state 27
+    DIV             shift and go to state 28
+    LT              shift and go to state 29
+    GT              shift and go to state 30
+    LE              shift and go to state 31
+    GE              shift and go to state 32
+
+  ! PLUS            [ reduce using rule 18 (expression -> expression NE expression .) ]
+  ! MINUS           [ reduce using rule 18 (expression -> expression NE expression .) ]
+  ! MUL             [ reduce using rule 18 (expression -> expression NE expression .) ]
+  ! DIV             [ reduce using rule 18 (expression -> expression NE expression .) ]
+  ! LT              [ reduce using rule 18 (expression -> expression NE expression .) ]
+  ! GT              [ reduce using rule 18 (expression -> expression NE expression .) ]
+  ! LE              [ reduce using rule 18 (expression -> expression NE expression .) ]
+  ! GE              [ reduce using rule 18 (expression -> expression NE expression .) ]
+  ! EQ              [ shift and go to state 33 ]
+  ! NE              [ shift and go to state 34 ]
+
+
+state 50
+
+    (21) expression -> LPAREN expression RPAREN .
+
+    SEMICOLON       reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    MUL             reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    DIV             reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    LT              reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    GT              reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    LE              reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    GE              reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    EQ              reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    NE              reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 21 (expression -> LPAREN expression RPAREN .)
+
+
+state 51
+
+    (6) statement -> IF LPAREN expression RPAREN LBRACE . statements RBRACE
+    (2) statements -> . statements statement
+    (3) statements -> . statement
+    (4) statement -> . LET ID ASSIGN expression SEMICOLON
+    (5) statement -> . ID ASSIGN expression SEMICOLON
+    (6) statement -> . IF LPAREN expression RPAREN LBRACE statements RBRACE
+    (7) statement -> . WHILE LPAREN expression RPAREN LBRACE statements RBRACE
+    (8) statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    LET             shift and go to state 4
+    ID              shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    PRINT           shift and go to state 8
+
+    statements                     shift and go to state 54
+    statement                      shift and go to state 3
+
+state 52
+
+    (7) statement -> WHILE LPAREN expression RPAREN LBRACE . statements RBRACE
+    (2) statements -> . statements statement
+    (3) statements -> . statement
+    (4) statement -> . LET ID ASSIGN expression SEMICOLON
+    (5) statement -> . ID ASSIGN expression SEMICOLON
+    (6) statement -> . IF LPAREN expression RPAREN LBRACE statements RBRACE
+    (7) statement -> . WHILE LPAREN expression RPAREN LBRACE statements RBRACE
+    (8) statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    LET             shift and go to state 4
+    ID              shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    PRINT           shift and go to state 8
+
+    statements                     shift and go to state 55
+    statement                      shift and go to state 3
+
+state 53
+
+    (8) statement -> PRINT LPAREN expression RPAREN SEMICOLON .
+
+    LET             reduce using rule 8 (statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    ID              reduce using rule 8 (statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    IF              reduce using rule 8 (statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    WHILE           reduce using rule 8 (statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    PRINT           reduce using rule 8 (statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    $end            reduce using rule 8 (statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    RBRACE          reduce using rule 8 (statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+
+
+state 54
+
+    (6) statement -> IF LPAREN expression RPAREN LBRACE statements . RBRACE
+    (2) statements -> statements . statement
+    (4) statement -> . LET ID ASSIGN expression SEMICOLON
+    (5) statement -> . ID ASSIGN expression SEMICOLON
+    (6) statement -> . IF LPAREN expression RPAREN LBRACE statements RBRACE
+    (7) statement -> . WHILE LPAREN expression RPAREN LBRACE statements RBRACE
+    (8) statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    RBRACE          shift and go to state 56
+    LET             shift and go to state 4
+    ID              shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    PRINT           shift and go to state 8
+
+    statement                      shift and go to state 9
+
+state 55
+
+    (7) statement -> WHILE LPAREN expression RPAREN LBRACE statements . RBRACE
+    (2) statements -> statements . statement
+    (4) statement -> . LET ID ASSIGN expression SEMICOLON
+    (5) statement -> . ID ASSIGN expression SEMICOLON
+    (6) statement -> . IF LPAREN expression RPAREN LBRACE statements RBRACE
+    (7) statement -> . WHILE LPAREN expression RPAREN LBRACE statements RBRACE
+    (8) statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+
+    RBRACE          shift and go to state 57
+    LET             shift and go to state 4
+    ID              shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    PRINT           shift and go to state 8
+
+    statement                      shift and go to state 9
+
+state 56
+
+    (6) statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE .
+
+    LET             reduce using rule 6 (statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE .)
+    ID              reduce using rule 6 (statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE .)
+    IF              reduce using rule 6 (statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE .)
+    WHILE           reduce using rule 6 (statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE .)
+    PRINT           reduce using rule 6 (statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE .)
+    $end            reduce using rule 6 (statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE .)
+    RBRACE          reduce using rule 6 (statement -> IF LPAREN expression RPAREN LBRACE statements RBRACE .)
+
+
+state 57
+
+    (7) statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE .
+
+    LET             reduce using rule 7 (statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    ID              reduce using rule 7 (statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    IF              reduce using rule 7 (statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    WHILE           reduce using rule 7 (statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    PRINT           reduce using rule 7 (statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    $end            reduce using rule 7 (statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    RBRACE          reduce using rule 7 (statement -> WHILE LPAREN expression RPAREN LBRACE statements RBRACE .)
+
